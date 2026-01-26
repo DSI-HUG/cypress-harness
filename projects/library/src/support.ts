@@ -1,3 +1,4 @@
+import '@angular/compiler';
 import 'cypress-pipe';
 /*
  * @hack we have to import `zone.js/dist/zone-testing`.
