@@ -9,9 +9,9 @@
         "cy:open": "cypress open"
     },
     "devDependencies": {
-        "cypress": "13.14.2",
-        "cypress-pipe": "~2.0.0",
-        "ts-node": "^10.9.2",
-        "typescript": "^5.8.3"
+        "cypress": "15.9.0",
+        "cypress-pipe": "~2.0.1",
+        "ts-node": "~10.9.2",
+        "typescript": "^5.9.3"
     }
 }

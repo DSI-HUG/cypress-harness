@@ -1,6 +1,6 @@
 {
     "name": "@hug/cypress-harness",
-    "version": "1.0.10",
+    "version": "21.0.0",
     "description": "Cypress support for Angular component test harnesses.",
     "homepage": "https://github.com/DSI-HUG/cypress-harness",
     "license": "MIT",
@@ -35,21 +35,20 @@
         "release": "npm publish ../../dist --workspaces=false --access=public"
     },
     "engines": {
-        "node": "^16.14.0 || >=18.10.0"
+        "node": ">=20.19.0"
     },
     "peerDependencies": {
-        "@angular/cdk": ">= 13 < 20",
-        "cypress": ">= 13",
+        "@angular/cdk": ">=21 <22",
+        "cypress": ">= 15.9.0",
         "cypress-pipe": ">= 2"
     },
     "dependencies": {
         "@colors/colors": "^1.6.0"
     },
     "devDependencies": {
-        "@angular/cdk": "^19.2.11",
-        "cypress": "13.14.2",
-        "cypress-pipe": "~2.0.0",
-        "cpy": "^11.1.0"
+        "cypress": "15.9.0",
+        "cypress-pipe": "~2.0.1",
+        "cpy": "^12.1.0"
     },
     "publishConfig": {
         "access": "public"
