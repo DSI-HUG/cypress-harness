@@ -10,15 +10,15 @@ import { MatOption, MatSelect } from '@angular/material/select';
     selector: 'app-root',
     templateUrl: './app.component.html',
     imports: [
-    MatLabel,
-    MatButton,
-    MatSelect,
-    MatInput,
-    MatFormField,
-    MatOption,
-    FormsModule,
-    MatDatepickerModule
-]
+        MatLabel,
+        MatButton,
+        MatSelect,
+        MatInput,
+        MatFormField,
+        MatOption,
+        FormsModule,
+        MatDatepickerModule
+    ]
 })
 export class AppComponent {
     public foods: string[] = ['Steak', 'Pizza', 'Tacos'];

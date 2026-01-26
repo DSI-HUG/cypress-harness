@@ -1,5 +1,4 @@
-import { MatCalendarCellHarness, MatCalendarHarness } from '@angular/material/datepicker/testing';
-import { getButtonHarness, getDatePickerInputHarness, getHarness, getInputHarness, getOptionHarness, getSelectHarness } from '../library/src/index';
+import { getButtonHarness, getDatePickerInputHarness, getInputHarness, getOptionHarness, getSelectHarness } from '../library/src/index';
 import { options } from './support/common';
 
 describe('Angular Material Harness', () => {
