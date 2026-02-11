@@ -1,9 +1,11 @@
 
-import { HarnessEnvironment, TestElement, type ComponentHarness, type HarnessQuery } from '@angular/cdk/testing';
+import { type ComponentHarness, HarnessEnvironment, type HarnessQuery, TestElement } from '@angular/cdk/testing';
+import { UnitTestElement } from '@angular/cdk/testing/testbed';
 import { type AutocompleteHarnessFilters, MatAutocompleteHarness } from '@angular/material/autocomplete/testing';
+import { type ButtonToggleGroupHarnessFilters, ButtonToggleHarnessFilters, MatButtonToggleGroupHarness, MatButtonToggleHarness } from '@angular/material/button-toggle/testing';
 import { type ButtonHarnessFilters, MatButtonHarness } from '@angular/material/button/testing';
-import { type ButtonToggleGroupHarnessFilters, MatButtonToggleGroupHarness } from '@angular/material/button-toggle/testing';
 import { type CheckboxHarnessFilters, MatCheckboxHarness } from '@angular/material/checkbox/testing';
+import { type ChipHarnessFilters, MatChipHarness } from '@angular/material/chips/testing';
 import { MatOptionHarness, type OptionHarnessFilters } from '@angular/material/core/testing';
 import { type DatepickerInputHarnessFilters, MatDatepickerInputHarness } from '@angular/material/datepicker/testing';
 import { type InputHarnessFilters, MatInputHarness } from '@angular/material/input/testing';
@@ -12,9 +14,7 @@ import { MatMenuHarness, MatMenuItemHarness, type MenuHarnessFilters, type MenuI
 import { MatRadioButtonHarness, MatRadioGroupHarness, type RadioButtonHarnessFilters, type RadioGroupHarnessFilters } from '@angular/material/radio/testing';
 import { MatSelectHarness, type SelectHarnessFilters } from '@angular/material/select/testing';
 import { MatSlideToggleHarness, type SlideToggleHarnessFilters } from '@angular/material/slide-toggle/testing';
-import { type ChipHarnessFilters, MatChipHarness } from '@angular/material/chips/testing';
-import { MatTabGroupHarness,MatTabHarness,type TabGroupHarnessFilters,type TabHarnessFilters } from '@angular/material/tabs/testing';
-import { UnitTestElement } from '@angular/cdk/testing/testbed';
+import { MatTabGroupHarness, MatTabHarness, type TabGroupHarnessFilters, type TabHarnessFilters } from '@angular/material/tabs/testing';
 
 interface Chainer extends Cypress.Chainable<JQuery> {
     pipe: (fn: (root: JQuery) => Promise<ComponentHarness>) => ChainableHarness<ComponentHarness>;
@@ -106,17 +106,17 @@ export class CypressHarnessEnvironment extends HarnessEnvironment<Element> {
 export type ChainableHarness<HARNESS> = Cypress.Chainable<HARNESS> & {
     /* For each field or method... is this a method? */
     [K in keyof HARNESS]: HARNESS[K] extends (...args: any) => any
-        ? /* It's a method so let's change the return type. */
-        (
-            ...args: Parameters<HARNESS[K]>
-        ) => /* Convert Promise<T> to Chainable<T> and anything else U to Chainable<U>. */
+    ? /* It's a method so let's change the return type. */
+    (
+        ...args: Parameters<HARNESS[K]>
+    ) => /* Convert Promise<T> to Chainable<T> and anything else U to Chainable<U>. */
         ChainableHarness<
-        ReturnType<HARNESS[K]> extends Promise<infer RESULT>
+            ReturnType<HARNESS[K]> extends Promise<infer RESULT>
             ? RESULT
             : HARNESS[K]
         >
-        : /* It's something else. */
-        HARNESS[K];
+    : /* It's something else. */
+    HARNESS[K];
 };
 
 export const getHarness = <HARNESS extends ComponentHarness>(harnessQuery: HarnessQuery<HARNESS>): ChainableHarness<HARNESS> => {
@@ -222,6 +222,17 @@ export const getButtonToggleGroupHarness = (filter?: ButtonToggleGroupHarnessFil
     }
     cy.log(`getButtonToggleGroupHarness for selector ${options?.selector || MatButtonToggleGroupHarness.hostSelector}`);
     const harnessQuery = MatButtonToggleGroupHarness.with(options);
+    return getHarness(harnessQuery);
+};
+
+export const getButtonToggleHarness = (filter?: ButtonToggleHarnessFilters | string): ChainableHarness<MatButtonToggleHarness> => {
+    const options = typeof filter === 'string' ? { selector: filter } : filter;
+    if (options?.selector) {
+        cy.get(options.selector).first().scrollIntoView();
+        cy.get(options.selector).first().should('be.visible');
+    }
+    cy.log(`getButtonToggleHarness for selector ${options?.selector || MatButtonToggleHarness.hostSelector}`);
+    const harnessQuery = MatButtonToggleHarness.with(options);
     return getHarness(harnessQuery);
 };
 
